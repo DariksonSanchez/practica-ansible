@@ -1,0 +1,54 @@
+version: '3'
+
+services:
+  servidor1:
+    build: .
+    container_name: servidor1
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.11
+    ports:
+      - "2221:22"
+
+  servidor2:
+    build: .
+    container_name: servidor2
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.12
+    ports:
+      - "2222:22"
+
+  servidor3:
+    build: .
+    container_name: servidor3
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.13
+    ports:
+      - "2223:22"
+
+  servidor4:
+    build: .
+    container_name: servidor4
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.14
+    ports:
+      - "2224:22"
+
+  servidor5:
+    build: .
+    container_name: servidor5
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.15
+    ports:
+      - "2225:22"
+
+networks:
+  ansible-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
